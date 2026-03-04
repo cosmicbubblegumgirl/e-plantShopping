@@ -14,6 +14,7 @@ const getRouteFromHash = () => {
 
 function App() {
   const [route, setRoute] = useState(getRouteFromHash());
+  const [showProductList, setShowProductList] = useState(getRouteFromHash() === 'plants');
 
   useEffect(() => {
     const onHashChange = () => setRoute(getRouteFromHash());
@@ -21,8 +22,12 @@ function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  useEffect(() => {
+    setShowProductList(route === 'plants');
+  }, [route]);
+
   const page = useMemo(() => {
-    if (route === 'plants') return <ProductList />;
+    if (showProductList || route === 'plants') return <ProductList />;
     if (route === 'cart') return <CartItem />;
 
     return (
@@ -32,17 +37,26 @@ function App() {
           '--landing-image': `url(${import.meta.env.BASE_URL}images/plants/tropical/tf1.jpg)`,
         }}
       >
+        <div className="background-image" />
         <div className="landing-overlay" />
         <div className="landing-content">
           <p className="eyebrow">Paradise Nursery Shopping Application</p>
           <AboutUs />
-          <a href="#plants" className="primary-button get-started-button">
+          <button
+            type="button"
+            className="primary-button get-started-button"
+            onClick={() => {
+              setShowProductList(true);
+              setRoute('plants');
+              window.location.hash = 'plants';
+            }}
+          >
             Get Started
-          </a>
+          </button>
         </div>
       </main>
     );
-  }, [route]);
+  }, [route, showProductList]);
 
   return (
     <div className="app-root">

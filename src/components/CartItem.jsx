@@ -1,18 +1,20 @@
 import { useDispatch, useSelector } from 'react-redux';
 import {
-  decreaseQuantity,
-  increaseQuantity,
-  removeFromCart,
+  removeItem,
+  updateQuantity,
   selectCartCount,
   selectCartItems,
-  selectCartTotal,
 } from '../CartSlice.jsx';
 
 const CartItem = () => {
   const dispatch = useDispatch();
   const items = useSelector(selectCartItems);
   const totalItems = useSelector(selectCartCount);
-  const totalCost = useSelector(selectCartTotal);
+  const calculateTotalAmount = () => {
+    return items.reduce((total, item) => total + item.price * item.quantity, 0);
+  };
+
+  const totalCost = calculateTotalAmount();
 
   return (
     <main className="page-shell">
@@ -46,7 +48,7 @@ const CartItem = () => {
           <section className="cart-list">
             {items.map((item) => (
               <article key={item.id} className="cart-card">
-                <img src={item.image} alt={item.name} className="cart-image" />
+                <img src={`${import.meta.env.BASE_URL}${item.image.replace(/^\//, '')}`} alt={item.name} className="cart-image" />
 
                 <div className="cart-copy">
                   <div>
@@ -57,11 +59,11 @@ const CartItem = () => {
 
                   <div className="cart-actions">
                     <div className="quantity-controls">
-                      <button type="button" onClick={() => dispatch(decreaseQuantity(item.id))}>
+                      <button type="button" onClick={() => dispatch(updateQuantity({ id: item.id, change: -1 }))}>
                         −
                       </button>
                       <span>{item.quantity}</span>
-                      <button type="button" onClick={() => dispatch(increaseQuantity(item.id))}>
+                      <button type="button" onClick={() => dispatch(updateQuantity({ id: item.id, change: 1 }))}>
                         +
                       </button>
                     </div>
@@ -69,7 +71,7 @@ const CartItem = () => {
                     <button
                       type="button"
                       className="ghost-button"
-                      onClick={() => dispatch(removeFromCart(item.id))}
+                      onClick={() => dispatch(removeItem(item.id))}
                     >
                       Delete
                     </button>

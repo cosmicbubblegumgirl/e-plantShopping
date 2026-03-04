@@ -190,6 +190,10 @@ a:hover {
   overflow: hidden;
 }
 
+.background-image {
+  background-image: url('/images/plants/tropical/tf1.jpg');
+}
+
 .landing-content > .eyebrow {
   color: #fff;
   font-weight: 700;
@@ -208,6 +212,10 @@ a:hover {
   position: relative;
   z-index: 1;
   width: min(720px, 100%);
+}
+
+.about-us-container {
+  width: 100%;
 }
 
 .about-us-card {

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addToCart } from '../CartSlice.jsx';
+import { addItem } from '../CartSlice.jsx';
 import { plantsData, categoryOrder } from '../data/plantsData.js';
 
 const ProductList = () => {
@@ -46,7 +46,7 @@ const ProductList = () => {
                       <strong>R{plant.price.toFixed(2)}</strong>
                       <button
                         type="button"
-                        onClick={() => dispatch(addToCart(plant))}
+                        onClick={() => dispatch(addItem(plant))}
                         disabled={alreadyAdded}
                       >
                         {alreadyAdded ? 'Added to Cart' : 'Add to Cart'}
